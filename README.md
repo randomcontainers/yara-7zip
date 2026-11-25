@@ -58,7 +58,16 @@ gh attestation verify oci://ghcr.io/randomcontainers/yara-7zip:latest \
   --repo randomcontainers/yara-7zip --signer-repo randomcontainers/ci
 ```
 
-Images from `ghcr.io/randomcontainers/yara` are built in [randomcontainers/yara](https://github.com/randomcontainers/yara), so verify them with `--repo randomcontainers/yara --signer-repo randomcontainers/ci`.
+Each image also has a keyless cosign signature from the same workflow, for admission controllers that check cosign signatures:
+
+```sh
+cosign verify ghcr.io/randomcontainers/yara-7zip:latest \
+  --certificate-identity https://github.com/randomcontainers/ci/.github/workflows/build.yml@refs/tags/v1 \
+  --certificate-oidc-issuer https://token.actions.githubusercontent.com \
+  --certificate-github-workflow-repository randomcontainers/yara-7zip
+```
+
+Images from `ghcr.io/randomcontainers/yara` are built in [randomcontainers/yara](https://github.com/randomcontainers/yara), so name that repository in `--repo` and `--certificate-github-workflow-repository`.
 
 ## Updates
 
